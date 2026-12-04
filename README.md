@@ -93,3 +93,9 @@ rm -f /usr/libexec/rpcd/tgeekddns \
 ```
 
 如需停止后台自动更新，执行 `tgeek-ddns disable`。多任务请通过 LuCI 管理。历史命令与故障排查见 [CLI.md](CLI.md)。
+## OpenWrt 25.12 APK（x86/64）
+OpenWrt 25.12 x86/64 安装包版本为 **0.3.2-r4**，已补齐 Python 的 IDNA、UUID 和 codecs 依赖。安装包依赖路由器配置的软件源自动安装其余依赖。
+- [下载 luci-app-tgeekddns-0.3.2-r4.apk](./luci-app-tgeekddns-0.3.2-r4.apk)
+- [安装说明](./TGEEK-DDNS-0.3.2-r4-Install.md)
+- [APK 签名公钥](./tgeek-ddns.pem)
+SHA-256：`1429021fef46f2feb09b58b583e7f8f55f1c0afec383d590fc0344f928074131`。本仓库只发布公钥，不发布签名私钥。
