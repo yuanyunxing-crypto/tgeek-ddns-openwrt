@@ -1,0 +1,12 @@
+#!/bin/sh /etc/rc.common
+# One-shot boot reconciliation. No resident daemon and no periodic polling.
+START=99
+STOP=10
+
+start() {
+    (
+        sleep 20
+        [ -x /usr/bin/python3 ] || exit 0
+        /usr/bin/python3 /usr/sbin/tgeek-nas-ddns-event.py --sync             >/dev/null 2>&1
+    ) &
+}
