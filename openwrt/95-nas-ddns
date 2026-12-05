@@ -1,14 +1,15 @@
 #!/bin/sh
-# TGEEK Synology DDNS notifier.
-# Only interface-up and address-change events are accepted.
-# No cron loop and no periodic polling.
+# TGEEK DDNS: react to WAN address and route changes; never poll.
 
 case "${ACTION:-}" in
-    ifup)
+    ifup|ifdown)
         ;;
     ifupdate)
-        # netifd sets this only when interface addresses changed.
-        [ "${IFUPDATE_ADDRESSES:-0}" = "1" ] || exit 0
+        flags=""
+        [ "${IFUPDATE_ADDRESSES:-0}" = "1" ] && flags="${flags},addresses"
+        [ "${IFUPDATE_ROUTES:-0}" = "1" ] && flags="${flags},routes"
+        [ "${IFUPDATE_DATA:-0}" = "1" ] && flags="${flags},data"
+        [ -n "$flags" ] || exit 0
         ;;
     *)
         exit 0
@@ -26,7 +27,7 @@ esac
 [ -x /usr/sbin/tgeek-nas-ddns-event.py ] || exit 0
 
 /usr/bin/python3 /usr/sbin/tgeek-nas-ddns-event.py \
-    "$iface" "${ACTION:-}" "${IFUPDATE_ADDRESSES:-0}" \
+    "$iface" "${ACTION:-}" "${flags:-}" \
     >/dev/null 2>&1 &
 
 exit 0
