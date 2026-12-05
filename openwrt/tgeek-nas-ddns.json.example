@@ -1,0 +1,31 @@
+{
+  "receiver_url": "http://192.168.2.6:8765/trigger",
+  "token_file": "/etc/tgeek-nas-ddns.token",
+  "watch_interfaces": [
+    "wan",
+    "wan2",
+    "wan6",
+    "wan_6"
+  ],
+  "debounce_seconds": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40,
+    60
+  ],
+  "curl_timeout": 8,
+  "probe_urls": {
+    "A": [
+      "https://api.ipify.org",
+      "https://ipv4.icanhazip.com"
+    ],
+    "AAAA": [
+      "https://api6.ipify.org",
+      "https://ipv6.icanhazip.com"
+    ]
+  },
+  "state_dir": "/var/run/tgeek-nas-ddns",
+  "lock_file": "/var/lock/tgeek-nas-ddns.lock"
+}
